@@ -1,6 +1,6 @@
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { AmountInput, Combobox, Dock, Field, MeterRow, Row, SelectField } from "../index";
+import { AmountInput, Chip, ChipGroup, Combobox, Dock, Field, MeterRow, Row, SelectField } from "../index";
 import { filterOptions } from "../composites/combobox";
 import { meterStatus } from "../composites/list";
 
@@ -13,6 +13,7 @@ describe("meterStatus", () => {
     expect(text("limit", 60, 100)).toEqual({ tone: "neutral", text: "Quedan $40" });
     expect(text("limit", 100, 100)).toEqual({ tone: "neutral", text: "Justo en lo planificado" });
     expect(text("limit", 130, 100)).toEqual({ tone: "warm", text: "$30 sobre lo planificado" });
+    expect(text("limit", 0, 0)).toEqual({ tone: "neutral", text: "Nada planificado" });
     expect(text("limit", 5, 0)).toEqual({ tone: "warm", text: "$5 sobre lo planificado" });
   });
 
@@ -66,6 +67,16 @@ describe("composites", () => {
   it("links go through the app's router component", () => {
     const Link = ({ href, ...p }: { href: string }) => <a data-app-link="" href={href} {...p} />;
     expect(html(<Dock link={Link} tabs={[{ href: "/", label: "Hoy", icon: null, current: true }]} />)).toMatch(/data-app-link=""[^>]*aria-current="page"/);
+  });
+
+  it("a chip that is a link marks the current one", () => {
+    expect(html(<Chip asChild selected><a href="#visa">Visa</a></Chip>)).toMatch(/<a class="tr-chip"[^>]*aria-current="true"[^>]*href="#visa"/);
+  });
+
+  it("a chip group keeps its name when the label is hidden", () => {
+    const out = html(<ChipGroup label="Cuenta" hideLabel value="a" onValueChange={() => {}} options={[{ value: "a", label: "Todas" }]} />);
+    expect(out).toContain('aria-label="Cuenta"');
+    expect(out).toContain('aria-pressed="true"');
   });
 
   it("a meter says its reading in words", () => {

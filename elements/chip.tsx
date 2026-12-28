@@ -1,3 +1,4 @@
+import { Slot } from "radix-ui";
 import type { ReactNode } from "react";
 import { Glyph } from "./icons";
 import type { Native } from "./types";
@@ -6,17 +7,25 @@ import type { Native } from "./types";
 export function Chip({
   selected = false,
   removable = false,
+  asChild,
   children,
   ...props
-}: Omit<Native<"button">, "type"> & { selected?: boolean; removable?: boolean }) {
+}: Omit<Native<"button">, "type"> & {
+  selected?: boolean;
+  removable?: boolean;
+  /** Gives its look to the child: a link that filters through the address. */
+  asChild?: boolean;
+}) {
+  const look = { className: "tr-chip", "data-selected": selected || undefined };
+  if (asChild) {
+    return (
+      <Slot.Root {...look} aria-current={selected || undefined} {...props}>
+        {children}
+      </Slot.Root>
+    );
+  }
   return (
-    <button
-      className="tr-chip"
-      type="button"
-      aria-pressed={removable ? undefined : selected}
-      data-selected={selected || undefined}
-      {...props}
-    >
+    <button {...look} type="button" aria-pressed={removable ? undefined : selected} {...props}>
       {removable && <span className="tr-sr">Quitar </span>}
       {children}
       {removable && <Glyph name="x" />}

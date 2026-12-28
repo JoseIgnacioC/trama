@@ -52,6 +52,21 @@ export function ConfirmDialog({
   );
 }
 
+type Question = Pick<Parameters<typeof ConfirmDialog>[0], "title" | "description" | "confirmLabel" | "destructive" | "onConfirm">;
+
+/** useConfirm: one dialog for a component with several questions. Render `dialog`, call `ask`. */
+export function useConfirm() {
+  const [question, setQuestion] = useState<Question | null>(null);
+  const [open, setOpen] = useState(false);
+  return {
+    ask(next: Question) {
+      setQuestion(next);
+      setOpen(true);
+    },
+    dialog: question && <ConfirmDialog {...question} open={open} onOpenChange={setOpen} />,
+  };
+}
+
 /**
  * Sheet: rises from the bottom on the phone, a centered dialog on the desktop.
  * With `unsaved`, closing it asks first and a tap outside does nothing.

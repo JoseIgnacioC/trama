@@ -3,6 +3,7 @@
 import { ToggleGroup } from "radix-ui";
 import { useState, type ReactNode } from "react";
 import { Button } from "../elements/button";
+import { Chip } from "../elements/chip";
 import { Figure } from "../elements/figure";
 
 /** SegmentedControl: 2 to 4 short options, one always on. */
@@ -32,6 +33,33 @@ export function SegmentedControl<T extends string>({
         </ToggleGroup.Item>
       ))}
     </ToggleGroup.Root>
+  );
+}
+
+/** ChipGroup: one of a few options whose names vary in length, so they wrap. */
+export function ChipGroup<T extends string>({
+  options,
+  value,
+  onValueChange,
+  label,
+  hideLabel,
+}: {
+  options: readonly { value: T; label: ReactNode }[];
+  value: T | null;
+  onValueChange: (value: T) => void;
+  label: string;
+  /** The label stays only for screen readers. */
+  hideLabel?: boolean;
+}) {
+  return (
+    <div className="tr-chips" role="group" aria-label={label}>
+      {!hideLabel && <span data-part="label">{label}</span>}
+      {options.map((o) => (
+        <Chip key={o.value} selected={o.value === value} onClick={() => onValueChange(o.value)}>
+          {o.label}
+        </Chip>
+      ))}
+    </div>
   );
 }
 

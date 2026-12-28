@@ -207,6 +207,19 @@
       font-family: var(--tr-font-figure);
       font-variant-numeric: tabular-nums;
     }
+    &[data-hero] {
+      min-height: 4.5rem;
+      border-width: 0 0 1px;
+      border-radius: 0;
+      background: transparent;
+      font-size: var(--tr-text-6);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-align: center;
+      appearance: textfield;
+      &::-webkit-inner-spin-button { appearance: none; }
+      &:focus-visible { outline: 0; border-bottom: 2px solid var(--tr-accent-text); }
+    }
   }
   textarea.tr-input {
     min-height: 6rem;

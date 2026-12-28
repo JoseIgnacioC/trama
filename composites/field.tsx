@@ -2,7 +2,8 @@
 
 import { useId, type ReactNode } from "react";
 import { Glyph } from "../elements/icons";
-import { Input, Select, Textarea } from "../elements/input";
+import { Input, Textarea } from "../elements/input";
+import { Select } from "../elements/select";
 import type { Native } from "../elements/types";
 
 type Frame = {

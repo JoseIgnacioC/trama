@@ -11,9 +11,9 @@ first, sin dependencia de Next ni de Tailwind (convive con ambos).
 | Elementales | Compuestos |
 |---|---|
 | Button, IconButton | Field, SelectField, TextareaField, SearchField |
-| Input, Select, Textarea | AmountInput, Combobox, SegmentedControl, Stepper |
+| Input, Select, Textarea | AmountInput, Combobox, SegmentedControl, ChipGroup, Stepper |
 | Checkbox, RadioGroup, Switch | List, Row, MeterRow, StatGroup |
-| Badge, Chip, Avatar | Sheet, ConfirmDialog, Menu |
+| Badge, Chip, Avatar | Sheet, ConfirmDialog (`useConfirm`), Menu |
 | Figure, Thread | PeriodNavigator, PeriodOption |
 | Spinner, Skeleton, StatusDot | PageHeader, Section, TextLink, Notice, EmptyState, ErrorState, SkeletonList |
 | Surface, Divider | AppShell, Sidebar, Dock, DockAction |

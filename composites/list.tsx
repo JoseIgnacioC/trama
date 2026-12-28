@@ -17,6 +17,7 @@ export function List({ children, label }: { children: ReactNode; label?: string 
 export function Row({
   title,
   detail,
+  tags,
   icon,
   end,
   actions,
@@ -26,6 +27,8 @@ export function Row({
 }: {
   title: ReactNode;
   detail?: ReactNode;
+  /** Badges, on a line of their own. */
+  tags?: ReactNode;
   icon?: ReactNode;
   /** A Figure, a Badge or the current value. */
   end?: ReactNode;
@@ -41,6 +44,7 @@ export function Row({
       <span data-part="main">
         <span data-part="title">{title}</span>
         {detail && <span data-part="detail">{detail}</span>}
+        {tags && <span data-part="tags">{tags}</span>}
       </span>
       {end && <span data-part="end">{end}</span>}
       {(href || onClick) && <Glyph name="chevronRight" />}
@@ -61,6 +65,7 @@ export function meterStatus(kind: MeterKind, value: number, target: number, form
     if (target <= 0) return { tone: "neutral", text: "Sin meta" } as const;
     return { tone: "cool", text: left === 0 ? "Meta cumplida" : `Meta superada por ${format(-left)}` } as const;
   }
+  if (value <= 0 && target <= 0) return { tone: "neutral", text: "Nada planificado" } as const;
   if (left < 0) return { tone: "warm", text: `${format(-left)} sobre lo planificado` } as const;
   return { tone: "neutral", text: left === 0 && target > 0 ? "Justo en lo planificado" : `Quedan ${format(left)}` } as const;
 }
@@ -125,7 +130,7 @@ export function StatGroup({
   stats: readonly { label: string; value: ReactNode; detail?: ReactNode; tone?: "neutral" | "cool" | "warm" }[];
 }) {
   return (
-    <dl className="tr-stats">
+    <dl className="tr-stats" data-many={stats.length > 2 || undefined}>
       {stats.map((s) => (
         <div key={s.label}>
           <dt>{s.label}</dt>

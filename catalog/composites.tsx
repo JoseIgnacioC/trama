@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   AmountInput, Badge, Button, Combobox, ConfirmDialog, Dock, DockAction, EmptyState, Field, FieldFrame, Figure, List,
-  Menu, MeterRow, Notice, PageHeader, PeriodNavigator, Row, SearchField, Section, SegmentedControl, SelectField, Sheet,
+  Menu, MeterRow, Notice, PageHeader, PeriodNavigator, Row, ChipGroup, SearchField, Section, SegmentedControl, SelectField, Sheet,
   SkeletonList, StatGroup, Stepper, Surface, Thread,
 } from "../index";
 import { Glyph } from "../elements/icons";
@@ -26,6 +26,7 @@ const CATEGORIES = [
 ];
 
 export function Composites() {
+  const [paid, setPaid] = useState("bank");
   const [period, setPeriod] = useState("month");
   const [category, setCategory] = useState<string | null>(null);
   const [month, setMonth] = useState(11);
@@ -47,7 +48,8 @@ export function Composites() {
         </FieldFrame>
         <SearchField label="Buscar alimento" />
       </Spec>
-      <Spec name="SegmentedControl, Stepper">
+      <Spec name="SegmentedControl, ChipGroup, Stepper">
+        <ChipGroup label="Pagado con" value={paid} onValueChange={setPaid} options={[{ value: "bank", label: "Cuenta corriente" }, { value: "cash", label: "Efectivo" }, { value: "card", label: "Tarjeta" }]} />
         <SegmentedControl label="Período" value={period} onValueChange={setPeriod} options={[{ value: "week", label: "Semana" }, { value: "month", label: "Mes" }, { value: "year", label: "Año" }]} />
         <Stepper label="Calorías" unit="kcal" step={50} defaultValue={350} />
       </Spec>
