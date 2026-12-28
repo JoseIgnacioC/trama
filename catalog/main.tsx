@@ -4,19 +4,12 @@ import {
   Avatar, Badge, Button, Checkbox, Chip, Divider, Figure, IconButton, Input, RadioGroup, Select, Skeleton,
   Spinner, StatusDot, Surface, Switch, Textarea, Thread,
 } from "../index";
+import { Composites } from "./composites";
 import { Glyph } from "../elements/icons";
+import { Spec } from "./spec";
 import { THEMES, type ThemeName } from "./themes";
 import "../trama.css";
 import "./catalog.css";
-
-function Spec({ name, children }: { name: string; children: ReactNode }) {
-  return (
-    <section>
-      <h2>{name}</h2>
-      <div className="stack">{children}</div>
-    </section>
-  );
-}
 
 const Wrap = ({ children }: { children: ReactNode }) => <div className="wrap">{children}</div>;
 
@@ -122,6 +115,7 @@ function Catalog() {
             </div>
           </Surface>
         </Spec>
+        <Composites />
       </div>
     </main>
   );

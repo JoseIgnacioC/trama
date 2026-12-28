@@ -5,8 +5,21 @@ first, sin dependencia de Next ni de Tailwind (convive con ambos).
 
 - **Elementales** (`elements/`): no usan ningún otro componente, salvo el
   indicador de carga del botón.
-- **Compuestos** (`composites/`): se arman con elementales. Pendientes.
+- **Compuestos** (`composites/`): se arman con elementales.
 - Lo que lleva reglas del dominio (calorías, cobros) se queda en cada app.
+
+| Elementales | Compuestos |
+|---|---|
+| Button, IconButton | Field, SelectField, TextareaField, SearchField |
+| Input, Select, Textarea | AmountInput, Combobox, SegmentedControl, Stepper |
+| Checkbox, RadioGroup, Switch | List, Row, MeterRow, StatGroup |
+| Badge, Chip, Avatar | Sheet, ConfirmDialog, Menu |
+| Figure, Thread | PeriodNavigator, PeriodOption |
+| Spinner, Skeleton, StatusDot | PageHeader, Section, TextLink, Notice, EmptyState, ErrorState, SkeletonList |
+| Surface, Divider | AppShell, Sidebar, Dock, DockAction |
+
+Los que navegan reciben el enlace del router en la prop `link` (por omisión,
+`"a"`).
 
 ## Usarlo en una app
 
@@ -39,8 +52,8 @@ clon.
 
 ### Despliegue
 
-- **Vercel** solo clona submódulos **públicos por HTTPS**. Con este repositorio
-  privado, el build de las apps falla.
+- **Vercel** solo clona submódulos **públicos por HTTPS**. Si este repositorio
+  vuelve a ser privado, el build de las apps falla.
 - **GitHub Actions**: agregar `submodules: true` a cada `actions/checkout`.
 - **Clon nuevo**: `git clone --recurse-submodules`, o
   `git submodule update --init` si ya está clonado.

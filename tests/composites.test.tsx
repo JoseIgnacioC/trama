@@ -1,0 +1,76 @@
+import { renderToStaticMarkup as html } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { AmountInput, Combobox, Dock, Field, MeterRow, Row, SelectField } from "../index";
+import { filterOptions } from "../composites/combobox";
+import { meterStatus } from "../composites/list";
+
+const format = (n: number) => `$${n}`;
+
+describe("meterStatus", () => {
+  const text = (kind: "limit" | "goal", value: number, target: number) => meterStatus(kind, value, target, format);
+
+  it("a limit warns only once it is passed", () => {
+    expect(text("limit", 60, 100)).toEqual({ tone: "neutral", text: "Quedan $40" });
+    expect(text("limit", 100, 100)).toEqual({ tone: "neutral", text: "Justo en lo planificado" });
+    expect(text("limit", 130, 100)).toEqual({ tone: "warm", text: "$30 sobre lo planificado" });
+    expect(text("limit", 5, 0)).toEqual({ tone: "warm", text: "$5 sobre lo planificado" });
+  });
+
+  it("a goal celebrates once it is reached, and not without a target", () => {
+    expect(text("goal", 60, 100)).toEqual({ tone: "neutral", text: "Faltan $40" });
+    expect(text("goal", 100, 100)).toEqual({ tone: "cool", text: "Meta cumplida" });
+    expect(text("goal", 130, 100)).toEqual({ tone: "cool", text: "Meta superada por $30" });
+    expect(text("goal", 0, 0)).toEqual({ tone: "neutral", text: "Sin meta" });
+  });
+});
+
+describe("filterOptions", () => {
+  const options = [
+    { value: "1", label: "Alimentación", group: "Gastos diarios" },
+    { value: "2", label: "Tenis", group: "Ocio" },
+  ];
+  const found = (q: string) => filterOptions(options, q).map((o) => o.value);
+
+  it("finds by label or group, without accents, in any order", () => {
+    expect(found("alimentacion")).toEqual(["1"]);
+    expect(found("ocio")).toEqual(["2"]);
+    expect(found("ALIM diarios")).toEqual(["1"]);
+    expect(found("  ")).toEqual(["1", "2"]);
+    expect(found("auto")).toEqual([]);
+  });
+});
+
+describe("composites", () => {
+  it("a field ties its label and its error to the control", () => {
+    const out = html(<Field label="Monto" name="amount" id="a" error="Revisa el monto" />);
+    expect(out).toContain('for="a"');
+    expect(out).toContain('name="amount"');
+    expect(out).toContain('aria-describedby="a-note"');
+    expect(out).toMatch(/id="a-note"[^>]*>Revisa el monto/);
+    expect(html(<SelectField label="Cuenta" id="s" name="accountId" />)).toMatch(/<select[^>]*name="accountId"[^>]*id="s"|<select[^>]*id="s"[^>]*name="accountId"/);
+  });
+
+  it("the amount and the category travel in the form under their name", () => {
+    const amount = html(<AmountInput name="amount" min={1} step={1} required defaultValue={500} evaluate={() => ({ ok: true, value: 1 })} format={format} />);
+    for (const attr of ['type="number"', 'name="amount"', 'min="1"', 'step="1"', "required", 'value="500"']) expect(amount).toContain(attr);
+    const category = html(<Combobox label="Categoría" name="categoryId" options={[{ value: "7", label: "Tenis" }]} value="7" onValueChange={() => {}} />);
+    expect(category).toMatch(/type="hidden"[^>]*name="categoryId"[^>]*value="7"/);
+  });
+
+  it("a row is a link, a button or plain, by what it is given", () => {
+    expect(html(<Row title="x" href="/x" />)).toMatch(/^<a href="\/x"/);
+    expect(html(<Row title="x" onClick={() => {}} />)).toMatch(/^<button type="button"/);
+    expect(html(<Row title="x" />)).toMatch(/^<div/);
+  });
+
+  it("links go through the app's router component", () => {
+    const Link = ({ href, ...p }: { href: string }) => <a data-app-link="" href={href} {...p} />;
+    expect(html(<Dock link={Link} tabs={[{ href: "/", label: "Hoy", icon: null, current: true }]} />)).toMatch(/data-app-link=""[^>]*aria-current="page"/);
+  });
+
+  it("a meter says its reading in words", () => {
+    const out = html(<MeterRow name="Tenis" title="Tenis" value={130} target={100} format={format} />);
+    expect(out).toContain('aria-label="Tenis: $130 de $100"');
+    expect(out).toContain("$30 sobre lo planificado");
+  });
+});
