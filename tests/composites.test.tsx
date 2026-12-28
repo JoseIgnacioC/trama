@@ -70,7 +70,10 @@ describe("composites", () => {
   });
 
   it("a chip that is a link marks the current one", () => {
-    expect(html(<Chip asChild selected><a href="#visa">Visa</a></Chip>)).toMatch(/<a class="tr-chip"[^>]*aria-current="true"[^>]*href="#visa"/);
+    const out = html(<Chip asChild selected><a href="#visa">Visa</a></Chip>);
+    expect(out).toMatch(/^<a [^>]*href="#visa"/);
+    expect(out).toContain('class="tr-chip"');
+    expect(out).toContain('aria-current="true"');
   });
 
   it("a chip group keeps its name when the label is hidden", () => {
