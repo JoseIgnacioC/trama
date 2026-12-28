@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Figure } from "../elements/figure";
 import { Glyph } from "../elements/icons";
 import { Thread } from "../elements/thread";
+import type { Tone } from "../elements/types";
 import type { LinkComponent } from "./link";
 
 /** List: rows in one card, with dividers. */
@@ -19,6 +20,7 @@ export function Row({
   detail,
   tags,
   icon,
+  iconTone,
   end,
   actions,
   href,
@@ -30,6 +32,8 @@ export function Row({
   /** Badges, on a line of their own. */
   tags?: ReactNode;
   icon?: ReactNode;
+  /** Puts the icon on a disc of that tone, when it tells the kind of row (money in, out, moved). */
+  iconTone?: Tone;
   /** A Figure, a Badge or the current value. */
   end?: ReactNode;
   /** A Menu or IconButton; only in rows that are not a target themselves. */
@@ -40,7 +44,7 @@ export function Row({
 }) {
   const body = (
     <>
-      {icon && <span data-part="icon">{icon}</span>}
+      {icon && <span data-part="icon" data-tone={iconTone}>{icon}</span>}
       <span data-part="main">
         <span data-part="title">{title}</span>
         {detail && <span data-part="detail">{detail}</span>}

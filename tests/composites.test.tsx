@@ -64,6 +64,11 @@ describe("composites", () => {
     expect(html(<Row title="x" />)).toMatch(/^<div/);
   });
 
+  it("a row's icon gets a disc only when it has a tone", () => {
+    expect(html(<Row title="x" icon="i" iconTone="warm" />)).toContain('data-part="icon" data-tone="warm"');
+    expect(html(<Row title="x" icon="i" />)).not.toContain("data-tone");
+  });
+
   it("links go through the app's router component", () => {
     const Link = ({ href, ...p }: { href: string }) => <a data-app-link="" href={href} {...p} />;
     expect(html(<Dock link={Link} tabs={[{ href: "/", label: "Hoy", icon: null, current: true }]} />)).toMatch(/data-app-link=""[^>]*aria-current="page"/);

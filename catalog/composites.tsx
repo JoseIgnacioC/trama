@@ -64,9 +64,11 @@ export function Composites() {
         <List>
           <Row title="Tarjeta principal" detail="Cierra el 20" end={<Badge tone="accent">Abierto</Badge>} href="#tarjeta" />
           <Row
+            icon={icon}
+            iconTone="warm"
             title="Feria del sábado"
             detail="26 dic, Efectivo"
-            end={<Figure>−$18.500</Figure>}
+            end={<Figure tone="warm">−$18.500</Figure>}
             actions={<Menu label="Más acciones de Feria del sábado" actions={[{ label: "Eliminar", destructive: true, onSelect: () => {} }, { label: "Editar", onSelect: () => {} }]} />}
           />
         </List>
