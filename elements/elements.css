@@ -27,7 +27,8 @@
     white-space: nowrap;
     &[data-size="md"] { font-size: var(--tr-text-4); }
     &[data-size="lg"] { font-size: var(--tr-text-6); line-height: 1.1; }
-    &[data-size="xl"] { font-size: var(--tr-text-7); line-height: 1; letter-spacing: -0.035em; }
+    /* It gives way on a phone: eleven characters still fit in a card */
+    &[data-size="xl"] { font-size: clamp(var(--tr-text-6), 11vw, var(--tr-text-7)); line-height: 1; letter-spacing: -0.035em; }
     &[data-tone="cool"] { color: var(--tr-cool-text); }
     &[data-tone="warm"] { color: var(--tr-warm-text); }
     & > small {

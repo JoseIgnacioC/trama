@@ -3,14 +3,18 @@ import { Glyph } from "../elements/icons";
 import { Skeleton } from "../elements/feedback";
 import type { LinkComponent } from "./link";
 
+/** PageHeader: how every screen starts. The icon is the one of its section in the navigation. */
 export function PageHeader({
   title,
+  icon,
   detail,
   actions,
   backHref,
   link: Link = "a",
 }: {
   title: ReactNode;
+  /** Main sections only, not detail screens. */
+  icon?: ReactNode;
   detail?: ReactNode;
   actions?: ReactNode;
   backHref?: string;
@@ -24,7 +28,10 @@ export function PageHeader({
         </Link>
       )}
       <div>
-        <h1>{title}</h1>
+        <h1>
+          {icon}
+          <span>{title}</span>
+        </h1>
         {detail && <p>{detail}</p>}
       </div>
       {actions && <div data-part="actions">{actions}</div>}

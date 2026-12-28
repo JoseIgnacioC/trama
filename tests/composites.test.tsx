@@ -1,6 +1,6 @@
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { AmountInput, Chip, ChipGroup, Combobox, Dock, Field, MeterRow, Row, SelectField } from "../index";
+import { AmountInput, Chip, ChipGroup, Combobox, Dock, DockAction, Field, MeterRow, PageHeader, Row, SelectField, SidebarAction } from "../index";
 import { filterOptions } from "../composites/combobox";
 import { meterStatus } from "../composites/list";
 
@@ -67,6 +67,21 @@ describe("composites", () => {
   it("links go through the app's router component", () => {
     const Link = ({ href, ...p }: { href: string }) => <a data-app-link="" href={href} {...p} />;
     expect(html(<Dock link={Link} tabs={[{ href: "/", label: "Hoy", icon: null, current: true }]} />)).toMatch(/data-app-link=""[^>]*aria-current="page"/);
+  });
+
+  it("the action says the same in the dock and in the sidebar", () => {
+    const props = { label: "Registrar", status: "$927.600", thread: "78%" };
+    for (const out of [html(<DockAction {...props} />), html(<SidebarAction {...props} />)]) {
+      expect(out).toContain('data-part="status">$927.600<');
+      expect(out).toContain('data-part="thread">78%<');
+      expect(out).toMatch(/<button[^>]*type="button"[^]*Registrar/);
+    }
+  });
+
+  it("a page has one title, and its icon is decoration", () => {
+    const out = html(<PageHeader title="Movimientos" icon={<svg aria-hidden />} />);
+    expect(out.match(/<h1/g)).toHaveLength(1);
+    expect(out).toContain("<span>Movimientos</span></h1>");
   });
 
   it("a chip that is a link marks the current one", () => {

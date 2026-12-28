@@ -16,5 +16,5 @@ export { List, MeterRow, Row, StatGroup, type MeterKind } from "./composites/lis
 export { ConfirmDialog, Menu, Sheet, useConfirm, type MenuAction } from "./composites/overlays";
 export { PeriodNavigator, PeriodOption } from "./composites/period-navigator";
 export { EmptyState, ErrorState, Notice, PageHeader, Section, SkeletonList, TextLink } from "./composites/page";
-export { AppShell, Dock, DockAction, Sidebar, type NavItem } from "./composites/shell";
+export { AppShell, Dock, DockAction, Sidebar, SidebarAction, type NavItem } from "./composites/shell";
 export type { LinkComponent } from "./composites/link";

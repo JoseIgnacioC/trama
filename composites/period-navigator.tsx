@@ -52,14 +52,14 @@ export function PeriodNavigator({
       ) : (
         current
       )}
-      <IconButton label={next.label} onClick={next.onSelect} disabled={next.disabled}>
-        <Glyph name="chevronRight" />
-      </IconButton>
       {reset && (
-        <Button type="button" variant="quiet" onClick={reset.onSelect}>
+        <Button type="button" variant="secondary" onClick={reset.onSelect}>
           {reset.label}
         </Button>
       )}
+      <IconButton label={next.label} onClick={next.onSelect} disabled={next.disabled}>
+        <Glyph name="chevronRight" />
+      </IconButton>
     </div>
   );
 }

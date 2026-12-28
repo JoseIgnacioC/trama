@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   AmountInput, Badge, Button, Combobox, ConfirmDialog, Dock, DockAction, EmptyState, Field, FieldFrame, Figure, List,
-  Menu, MeterRow, Notice, PageHeader, PeriodNavigator, Row, ChipGroup, SearchField, Section, SegmentedControl, SelectField, Sheet,
+  Menu, MeterRow, Notice, PageHeader, PeriodNavigator, Row, ChipGroup, SearchField, Section, SegmentedControl, SelectField, Sheet, Sidebar, SidebarAction,
   SkeletonList, StatGroup, Stepper, Surface, Thread,
 } from "../index";
 import { Glyph } from "../elements/icons";
@@ -98,8 +98,17 @@ export function Composites() {
         <EmptyState title="Aún no registras comidas hoy" description="Parte con la última o agrega una nueva." action={<Button>Registrar comida</Button>} />
       </Spec>
       <Spec name="PageHeader, Section, SkeletonList">
-        <PageHeader title="Presupuesto" detail="Diciembre 2026" backHref="#volver" />
+        <PageHeader title="Presupuesto" icon={icon} actions={<Button variant="secondary">Personal</Button>} />
+        <PageHeader title="Proyección" detail="Diciembre 2026" backHref="#volver" />
         <Section title="Últimos movimientos" end={<Badge>6</Badge>}><SkeletonList rows={3} /></Section>
+      </Spec>
+      <Spec name="Sidebar">
+        <Sidebar
+          brand="trama"
+          mark={icon}
+          items={[{ href: "#hoy", label: "Hoy", icon, current: true }, { href: "#balance", label: "Balance", icon, children: [{ href: "#peso", label: "Peso" }] }]}
+          action={<SidebarAction label="Registrar" status={<><Figure size="md">1.150</Figure><span>kcal hoy</span></>} thread={<><Thread kind="window" value={1150} from={1600} to={1840} label="1.150 kcal de 1.600 a 1.840" /><span>Faltan 450 kcal</span></>} />}
+        />
       </Spec>
       <Spec name="Dock">
         <Dock

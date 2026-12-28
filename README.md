@@ -16,10 +16,26 @@ first, sin dependencia de Next ni de Tailwind (convive con ambos).
 | Badge, Chip, Avatar | Sheet, ConfirmDialog (`useConfirm`), Menu |
 | Figure, Thread | PeriodNavigator, PeriodOption |
 | Spinner, Skeleton, StatusDot | PageHeader, Section, TextLink, Notice, EmptyState, ErrorState, SkeletonList |
-| Surface, Divider | AppShell, Sidebar, Dock, DockAction |
+| Surface, Divider | AppShell, Sidebar, SidebarAction, Dock, DockAction |
 
 Los que navegan reciben el enlace del router en la prop `link` (por omisión,
 `"a"`).
+
+## La estructura de una app
+
+Es la misma en todas, en el teléfono y en escritorio:
+
+- **Sin barra superior.** Una sola columna centrada, que parte con `PageHeader`
+  (título con el ícono de su sección) y, si lo que se ve depende de un período,
+  `PeriodNavigator` a todo el ancho.
+- **La acción principal va siempre abajo**, junto al estado que cambia: en
+  `DockAction` sobre las pestañas en el teléfono, y en `SidebarAction` al pie de
+  la barra lateral desde 1024 px. Reciben lo mismo.
+- Cambiar de espacio, si lo hay, va en `top` de la barra lateral y en `actions`
+  del encabezado en el teléfono.
+
+Una app con un aviso fijo arriba (ambiente de prueba) declara su alto en
+`--tr-top`, para que la barra lateral no quede cortada.
 
 ## Usarlo en una app
 
