@@ -1,0 +1,121 @@
+/*
+ * Trama: theme.
+ * An app sets only the ten variables of the contract; everything else is
+ * derived or fixed here. Lightness is fixed by the system, so contrast does
+ * not depend on the hues an app picks.
+ */
+@layer base {
+  /* 1. CONTRACT: the only variables an app overrides */
+  :root {
+    --tr-font-ui: system-ui, sans-serif;
+    --tr-font-figure: var(--tr-font-ui);
+    --tr-text-scale: 1;
+
+    --tr-base-hue: 215;
+    --tr-base-chroma: 0.02;
+    --tr-accent-hue: 283;
+    --tr-accent-chroma: 0.19;
+    --tr-cool-hue: 210;
+    --tr-warm-hue: 65;
+
+    --tr-density: 1;
+  }
+
+  /*
+   * 2. DERIVED. Also computed on [data-trama-scope], so a subtree can change
+   * the contract (a space with its own accent) and get its own colors.
+   */
+  :root,
+  [data-trama-scope] {
+    --tr-n: var(--tr-base-chroma) var(--tr-base-hue);
+    --tr-a: var(--tr-accent-chroma) var(--tr-accent-hue);
+
+    --tr-page: oklch(0.955 calc(var(--tr-base-chroma) * 0.55) var(--tr-base-hue));
+    --tr-surface: oklch(0.995 calc(var(--tr-base-chroma) * 0.1) var(--tr-base-hue));
+    --tr-raised: var(--tr-surface);
+    --tr-sunken: oklch(0.925 calc(var(--tr-base-chroma) * 0.7) var(--tr-base-hue));
+    --tr-fg: oklch(0.22 var(--tr-n));
+    --tr-fg-2: oklch(0.41 var(--tr-n));
+    --tr-fg-3: oklch(0.49 var(--tr-n));
+    --tr-line: oklch(0.885 calc(var(--tr-base-chroma) * 0.8) var(--tr-base-hue));
+    --tr-line-strong: oklch(0.6 var(--tr-n));
+    --tr-track: oklch(0.86 calc(var(--tr-base-chroma) * 0.8) var(--tr-base-hue));
+
+    --tr-accent: oklch(0.5 var(--tr-a));
+    --tr-accent-press: oklch(0.43 var(--tr-a));
+    --tr-accent-fg: oklch(0.99 0 0);
+    --tr-accent-text: oklch(0.46 var(--tr-a));
+    --tr-accent-soft: oklch(0.94 calc(var(--tr-accent-chroma) * 0.2) var(--tr-accent-hue));
+
+    --tr-cool: oklch(0.6 0.11 var(--tr-cool-hue));
+    --tr-cool-text: oklch(0.46 0.095 var(--tr-cool-hue));
+    --tr-cool-soft: oklch(0.93 0.035 var(--tr-cool-hue));
+    --tr-warm: oklch(0.62 0.15 var(--tr-warm-hue));
+    --tr-warm-text: oklch(0.48 0.125 var(--tr-warm-hue));
+    --tr-warm-soft: oklch(0.94 0.035 var(--tr-warm-hue));
+
+    --tr-error: oklch(0.5 0.17 27);
+    --tr-error-soft: oklch(0.94 0.03 27);
+    --tr-warning: oklch(0.48 0.1 70);
+    --tr-warning-soft: oklch(0.94 0.045 80);
+    --tr-success: oklch(0.46 0.1 155);
+
+    /* Seven text sizes, no more */
+    --tr-text-1: calc(0.75rem * var(--tr-text-scale));
+    --tr-text-2: calc(0.875rem * var(--tr-text-scale));
+    --tr-text-3: calc(1rem * var(--tr-text-scale));
+    --tr-text-4: calc(1.1875rem * var(--tr-text-scale));
+    --tr-text-5: calc(1.5625rem * var(--tr-text-scale));
+    --tr-text-6: calc(2.125rem * var(--tr-text-scale));
+    --tr-text-7: calc(3.5rem * var(--tr-text-scale));
+    --tr-space: calc(0.25rem * var(--tr-density));
+  }
+
+  /* Dark: next-themes with data-theme, or the .dark class */
+  :root[data-theme="dark"],
+  :root[data-theme="dark"] [data-trama-scope],
+  :root.dark,
+  :root.dark [data-trama-scope] {
+    --tr-page: oklch(0.215 var(--tr-n));
+    --tr-surface: oklch(0.258 var(--tr-n));
+    --tr-raised: oklch(0.3 var(--tr-n));
+    --tr-sunken: oklch(0.175 var(--tr-n));
+    --tr-fg: oklch(0.97 calc(var(--tr-base-chroma) * 0.3) var(--tr-base-hue));
+    --tr-fg-2: oklch(0.84 calc(var(--tr-base-chroma) * 0.8) var(--tr-base-hue));
+    --tr-fg-3: oklch(0.73 var(--tr-n));
+    --tr-line: oklch(0.35 var(--tr-n));
+    --tr-line-strong: oklch(0.6 var(--tr-n));
+    --tr-track: oklch(0.41 var(--tr-n));
+
+    --tr-accent-press: oklch(0.44 var(--tr-a));
+    --tr-accent-text: oklch(0.78 calc(var(--tr-accent-chroma) * 0.7) var(--tr-accent-hue));
+    --tr-accent-soft: oklch(0.35 calc(var(--tr-accent-chroma) * 0.42) var(--tr-accent-hue));
+
+    --tr-cool: oklch(0.72 0.1 var(--tr-cool-hue));
+    --tr-cool-text: oklch(0.8 0.1 var(--tr-cool-hue));
+    --tr-cool-soft: oklch(0.35 0.045 var(--tr-cool-hue));
+    --tr-warm: oklch(0.72 0.14 var(--tr-warm-hue));
+    --tr-warm-text: oklch(0.8 0.11 var(--tr-warm-hue));
+    --tr-warm-soft: oklch(0.35 0.05 var(--tr-warm-hue));
+
+    --tr-error: oklch(0.78 0.12 25);
+    --tr-error-soft: oklch(0.34 0.06 25);
+    --tr-warning: oklch(0.83 0.11 80);
+    --tr-warning-soft: oklch(0.35 0.05 80);
+    --tr-success: oklch(0.8 0.1 155);
+  }
+
+  /* 3. FIXED: the same in every app */
+  :root {
+    --tr-radius-tag: 6px;
+    --tr-radius-control: 10px;
+    --tr-radius-card: 16px;
+    --tr-radius-sheet: 24px;
+    --tr-touch: 2.75rem;
+    --tr-field: 3rem;
+    --tr-row: 3.5rem;
+    --tr-fast: 140ms;
+    --tr-slow: 300ms;
+    --tr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
