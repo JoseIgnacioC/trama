@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Glyph } from "../elements/icons";
+import { ChevronLeftIcon, InfoIcon, WarningIcon } from "../icons";
 import { Skeleton } from "../elements/feedback";
 import type { LinkComponent } from "./link";
 
@@ -24,7 +24,7 @@ export function PageHeader({
     <header className="tr-page-header">
       {backHref && (
         <Link href={backHref} className="tr-button" data-icon="" data-variant="quiet" aria-label="Volver">
-          <Glyph name="chevronLeft" />
+          <ChevronLeftIcon aria-hidden />
         </Link>
       )}
       <div>
@@ -60,12 +60,13 @@ export function TextLink({ href, link: Link = "a", children }: { href: string; l
   );
 }
 
-const NOTICE_GLYPH = { info: "info", warning: "warning", error: "warning" } as const;
+const NOTICE_ICON = { info: InfoIcon, warning: WarningIcon, error: WarningIcon };
 
-export function Notice({ tone = "info", children, action }: { tone?: keyof typeof NOTICE_GLYPH; children: ReactNode; action?: ReactNode }) {
+export function Notice({ tone = "info", children, action }: { tone?: keyof typeof NOTICE_ICON; children: ReactNode; action?: ReactNode }) {
+  const Icon = NOTICE_ICON[tone];
   return (
     <div className="tr-notice" data-tone={tone} role={tone === "error" ? "alert" : "status"}>
-      <Glyph name={NOTICE_GLYPH[tone]} />
+      <Icon aria-hidden />
       <div>{children}</div>
       {action}
     </div>
@@ -98,7 +99,7 @@ export function ErrorState({
 }) {
   return (
     <div className="tr-error-state" role="alert">
-      <Glyph name="warning" />
+      <WarningIcon aria-hidden />
       <h2>{title}</h2>
       <p>{description}</p>
       {code && (

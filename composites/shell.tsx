@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Button } from "../elements/button";
-import { Glyph } from "../elements/icons";
+import { AddIcon } from "../icons";
 import type { Native } from "../elements/types";
 import type { LinkComponent } from "./link";
 
@@ -78,7 +78,7 @@ export function DockAction({ label, status, thread, ...props }: ActionProps) {
       {status && <span data-part="status">{status}</span>}
       {thread && <span data-part="thread">{thread}</span>}
       <span data-part="plus">
-        <Glyph name="plus" />
+        <AddIcon aria-hidden />
         <span className="tr-sr">{label}</span>
       </span>
     </button>
@@ -96,7 +96,7 @@ export function SidebarAction({ label, status, thread, ...props }: ActionProps) 
         </div>
       )}
       <Button type="button" block {...props}>
-        <Glyph name="plus" />
+        <AddIcon aria-hidden />
         {label}
       </Button>
     </div>

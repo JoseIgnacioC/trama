@@ -3,7 +3,7 @@
 import { AlertDialog, Dialog, DropdownMenu } from "radix-ui";
 import { useState, type ReactNode } from "react";
 import { Button, IconButton } from "../elements/button";
-import { Glyph } from "../elements/icons";
+import { CheckIcon, CloseIcon, MoreIcon } from "../icons";
 
 /** ConfirmDialog: asks with the consequence and confirms with the real verb. */
 export function ConfirmDialog({
@@ -116,7 +116,7 @@ export function Sheet({
             </div>
             <Dialog.Close asChild>
               <IconButton label="Cerrar">
-                <Glyph name="x" />
+                <CloseIcon aria-hidden />
               </IconButton>
             </Dialog.Close>
           </div>
@@ -167,7 +167,7 @@ export function Menu({
     >
       {a.icon}
       <span>{a.label}</span>
-      {a.current && <Glyph name="check" />}
+      {a.current && <CheckIcon aria-hidden />}
     </DropdownMenu.Item>
   );
   const regular = actions.filter((a) => !a.destructive);
@@ -177,7 +177,7 @@ export function Menu({
       <DropdownMenu.Trigger asChild>
         {trigger ?? (
           <IconButton label={label}>
-            <Glyph name="ellipsis" />
+            <MoreIcon aria-hidden />
           </IconButton>
         )}
       </DropdownMenu.Trigger>

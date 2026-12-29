@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type ReactNode } from "react";
-import { Glyph } from "../elements/icons";
+import { SearchIcon } from "../icons";
 import { Input, Textarea } from "../elements/input";
 import { Select } from "../elements/select";
 import type { Native } from "../elements/types";
@@ -93,7 +93,7 @@ export function SearchField({
   return (
     <span className="tr-affix" data-lead="" data-end={end ? "" : undefined}>
       <span data-part="lead">
-        <Glyph name="search" />
+        <SearchIcon aria-hidden />
       </span>
       <Input type="text" inputMode="search" enterKeyHint="search" aria-label={label} placeholder={placeholder ?? label} {...props} />
       {end && <span data-part="end">{end}</span>}

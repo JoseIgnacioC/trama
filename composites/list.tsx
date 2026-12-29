@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Figure } from "../elements/figure";
-import { Glyph } from "../elements/icons";
+import { ChevronRightIcon } from "../icons";
 import { Thread } from "../elements/thread";
 import type { Tone } from "../elements/types";
 import type { LinkComponent } from "./link";
@@ -51,7 +51,7 @@ export function Row({
         {tags && <span data-part="tags">{tags}</span>}
       </span>
       {end && <span data-part="end">{end}</span>}
-      {(href || onClick) && <Glyph name="chevronRight" />}
+      {(href || onClick) && <ChevronRightIcon aria-hidden />}
       {actions}
     </>
   );

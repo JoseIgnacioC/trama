@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Glyph } from "./icons";
+import { ChevronDownIcon } from "../icons";
 import type { Native } from "./types";
 
 /** Select: the native one, so it keeps the phone's picker and works with FormData. */
@@ -27,7 +27,7 @@ export function Select({ children, ...props }: Omit<Native<"select">, "ref">) {
       <select ref={ref} className="tr-input" {...props}>
         {children}
       </select>
-      <Glyph name="chevronDown" />
+      <ChevronDownIcon aria-hidden />
     </span>
   );
 }

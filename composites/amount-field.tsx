@@ -3,7 +3,7 @@
 import { Popover } from "radix-ui";
 import { useRef, useState } from "react";
 import { Button, IconButton } from "../elements/button";
-import { Glyph } from "../elements/icons";
+import { CalculatorIcon } from "../icons";
 import { Input } from "../elements/input";
 import type { Native } from "../elements/types";
 
@@ -52,7 +52,7 @@ export function AmountInput({
         >
           <Popover.Trigger asChild>
             <IconButton label="Calculadora" disabled={props.disabled}>
-              <Glyph name="calculator" />
+              <CalculatorIcon aria-hidden />
             </IconButton>
           </Popover.Trigger>
           <Popover.Portal>

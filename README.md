@@ -6,6 +6,7 @@ first, sin dependencia de Next ni de Tailwind (convive con ambos).
 - **Elementales** (`elements/`): no usan ningún otro componente, salvo el
   indicador de carga del botón.
 - **Compuestos** (`composites/`): se arman con elementales.
+- **Iconografía** (`icons/`): la única fuente de iconos de las apps.
 - Lo que lleva reglas del dominio (calorías, cobros) se queda en cada app.
 
 | Elementales | Compuestos |
@@ -20,6 +21,31 @@ first, sin dependencia de Next ni de Tailwind (convive con ambos).
 
 Los que navegan reciben el enlace del router en la prop `link` (por omisión,
 `"a"`).
+
+## Iconografía
+
+Todo icono de una app sale de aquí, también los de su dominio (comidas,
+deportes, plata): otra app los puede necesitar.
+
+```tsx
+import { EditIcon, SoupIcon } from "@/trama/icons";
+```
+
+- **Son los de Lucide.** `icons/index.ts` elige cuáles y les da nombre: por lo
+  que significan si son una acción o un estado (`EditIcon`), por lo que son si
+  son una cosa (`SoupIcon`). Un dibujo tiene un solo nombre.
+- **Si falta uno**, se agrega ahí. Primero se busca en Lucide, también lo
+  parecido. Solo si no hay nada cercano se dibuja en `icons/own.ts`, con
+  `createLucideIcon`: misma cuadrícula de 24 × 24, trazo, terminaciones y nivel
+  de detalle. Los tests lo revisan.
+- **El tamaño y el trazo** (1,5 px) los pone el componente que lo contiene o
+  `icons.css`; la app no los cambia.
+- **Nada de emojis ni símbolos de texto** (✓, ⚠, ✎) como iconos.
+- **No son iconos** y se quedan en cada app: su logo, los de terceros (Google) y
+  los gráficos.
+
+En cada app, ESLint prohíbe importar `lucide-react`, usar `<svg>` fuera de esos
+casos y escribir emojis en la interfaz.
 
 ## La estructura de una app
 
@@ -62,7 +88,7 @@ En `globals.css`, después de Tailwind (y de los tokens propios, si hay):
 import { Button, Figure, Thread } from "@/trama";
 ```
 
-React y `radix-ui` los pone la app. **No ejecutar `npm install` dentro del
+React, `radix-ui` y `lucide-react` los pone la app. **No ejecutar `npm install` dentro del
 submódulo de una app**: duplicaría React. Para trabajar en Trama, usar su propio
 clon.
 

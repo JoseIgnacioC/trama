@@ -1,0 +1,7 @@
+/* Every icon has the same stroke; :where, so a component can give it more weight */
+@layer components {
+  :where(svg.lucide) {
+    flex: none;
+    stroke-width: 1.5;
+  }
+}

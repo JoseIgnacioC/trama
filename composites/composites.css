@@ -313,7 +313,7 @@
     /* The title never gives up its words: the actions go to their own line first */
     & > div:not([data-part]) { flex: 1; min-width: min-content; }
     & h1 { margin: 0; font-size: var(--tr-text-5); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
-    & h1 { display: flex; align-items: center; gap: 10px; & > svg { flex: none; width: 24px; height: 24px; color: var(--tr-fg-2); stroke-width: 1.6; } }
+    & h1 { display: flex; align-items: center; gap: 10px; & > svg { flex: none; width: 24px; height: 24px; color: var(--tr-fg-2); } }
     & p { margin: 2px 0 0; color: var(--tr-fg-3); font-size: var(--tr-text-2); }
     & > [data-part="actions"] { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
     /* Next to the title they are compact, so the title keeps its width */
@@ -412,7 +412,7 @@
       font-size: var(--tr-text-1);
       line-height: 1.2;
       text-decoration: none;
-      & svg { width: 22px; height: 22px; stroke-width: 1.6; }
+      & svg { width: 22px; height: 22px; }
       &[aria-current="page"] { color: var(--tr-accent-text); font-weight: 500; }
       &:focus-visible { outline: 2px solid var(--tr-accent-text); outline-offset: -3px; }
     }

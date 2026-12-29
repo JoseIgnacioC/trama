@@ -3,7 +3,7 @@
 import { Popover } from "radix-ui";
 import { useId, useRef, useState } from "react";
 import { IconButton } from "../elements/button";
-import { Glyph } from "../elements/icons";
+import { CheckIcon, ChevronDownIcon, CloseIcon } from "../icons";
 import { Input } from "../elements/input";
 
 export type ComboboxOption = {
@@ -136,7 +136,7 @@ export function Combobox({
                     onClick={() => pick(o)}
                   >
                     <span>{o.label}</span>
-                    {o.value === value && <Glyph name="check" />}
+                    {o.value === value && <CheckIcon aria-hidden />}
                   </div>
                 </div>
               ))}
@@ -147,10 +147,10 @@ export function Combobox({
       <span data-part="end" data-passive={selected ? undefined : ""}>
         {selected ? (
           <IconButton label={`Quitar ${selected.label}`} onClick={() => onValueChange(null)}>
-            <Glyph name="x" />
+            <CloseIcon aria-hidden />
           </IconButton>
         ) : (
-          <Glyph name="chevronDown" />
+          <ChevronDownIcon aria-hidden />
         )}
       </span>
     </span>

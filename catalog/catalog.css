@@ -6,3 +6,7 @@ main > h1 { font: 500 clamp(44px, 9vw, 76px) / 1 var(--tr-font-figure); letter-s
 .bar { margin-bottom: 40px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 36px 32px; align-items: start; }
 .stack { display: grid; gap: 12px; }
+
+.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 8px; margin: 0; padding: 0; list-style: none; }
+.icons li { display: grid; justify-items: center; gap: 6px; color: var(--tr-fg-2); font-size: var(--tr-text-1); text-align: center; }
+.icons svg { width: 24px; height: 24px; color: var(--tr-fg); }

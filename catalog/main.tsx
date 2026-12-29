@@ -5,7 +5,8 @@ import {
   Spinner, StatusDot, Surface, Switch, Textarea, Thread,
 } from "../index";
 import { Composites } from "./composites";
-import { Glyph } from "../elements/icons";
+import { CheckIcon, CloseIcon } from "../icons";
+import { Icons } from "./icons";
 import { Spec } from "./spec";
 import { THEMES, type ThemeName } from "./themes";
 import "../trama.css";
@@ -63,8 +64,8 @@ function Catalog() {
         </Spec>
         <Spec name="IconButton">
           <Wrap>
-            <IconButton label="Cerrar"><Glyph name="x" /></IconButton>
-            <IconButton label="Confirmar" variant="primary"><Glyph name="check" /></IconButton>
+            <IconButton label="Cerrar"><CloseIcon aria-hidden /></IconButton>
+            <IconButton label="Confirmar" variant="primary"><CheckIcon aria-hidden /></IconButton>
           </Wrap>
         </Spec>
         <Spec name="Chip">
@@ -79,7 +80,7 @@ function Catalog() {
           <Wrap>
             <Badge>INTA</Badge>
             <Badge tone="accent">Abierto</Badge>
-            <Badge tone="cool" icon={<Glyph name="check" />}>Conciliado</Badge>
+            <Badge tone="cool" icon={<CheckIcon aria-hidden />}>Conciliado</Badge>
             <Badge tone="warm">Sobre la meta</Badge>
             <Badge tone="warning">Mes sin abrir</Badge>
             <Badge tone="error">Error</Badge>
@@ -118,6 +119,7 @@ function Catalog() {
         </Spec>
         <Composites />
       </div>
+      <Icons />
     </main>
   );
 }

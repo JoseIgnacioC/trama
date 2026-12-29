@@ -4,7 +4,7 @@ import {
   Menu, MeterRow, Notice, PageHeader, PeriodNavigator, Row, ChipGroup, SearchField, Section, SegmentedControl, SelectField, Sheet, Sidebar, SidebarAction,
   SkeletonList, StatGroup, Stepper, Surface, Thread,
 } from "../index";
-import { Glyph } from "../elements/icons";
+import { CheckIcon } from "../icons";
 import { Spec } from "./spec";
 
 const clp = (n: number) => `$${new Intl.NumberFormat("es-CL").format(n)}`;
@@ -32,7 +32,7 @@ export function Composites() {
   const [month, setMonth] = useState(11);
   const [sheet, setSheet] = useState(false);
   const [draft, setDraft] = useState("");
-  const icon = <Glyph name="check" />;
+  const icon = <CheckIcon aria-hidden />;
 
   return (
     <>

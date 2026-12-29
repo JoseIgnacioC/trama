@@ -2,7 +2,7 @@
 
 import { Checkbox as CheckboxPrimitive, RadioGroup as RadioPrimitive, Switch as SwitchPrimitive } from "radix-ui";
 import { useId, type ReactNode } from "react";
-import { Glyph } from "./icons";
+import { CheckIcon } from "../icons";
 import type { Native } from "./types";
 
 type Labelled = { label: ReactNode };
@@ -26,7 +26,7 @@ export function Checkbox({ label, id, ...props }: Native<typeof CheckboxPrimitiv
     <span className="tr-option">
       <CheckboxPrimitive.Root id={id ?? own} className="tr-box" {...props}>
         <CheckboxPrimitive.Indicator>
-          <Glyph name="check" />
+          <CheckIcon aria-hidden />
         </CheckboxPrimitive.Indicator>
       </CheckboxPrimitive.Root>
       <label htmlFor={id ?? own}>{label}</label>

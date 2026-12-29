@@ -3,7 +3,7 @@
 import { Popover } from "radix-ui";
 import { useState, type ReactNode } from "react";
 import { Button, IconButton } from "../elements/button";
-import { Glyph } from "../elements/icons";
+import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon, type Icon } from "../icons";
 import type { LinkComponent } from "./link";
 
 type Step = {
@@ -14,17 +14,17 @@ type Step = {
   disabled?: boolean;
 };
 
-function StepButton({ step, glyph, link: Link }: { step: Step; glyph: "chevronLeft" | "chevronRight"; link: LinkComponent }) {
+function StepButton({ step, icon: StepIcon, link: Link }: { step: Step; icon: Icon; link: LinkComponent }) {
   if (step.href && !step.disabled) {
     return (
       <Link href={step.href} className="tr-button" data-icon="" data-variant="quiet" aria-label={step.label} title={step.label}>
-        <Glyph name={glyph} />
+        <StepIcon aria-hidden />
       </Link>
     );
   }
   return (
     <IconButton label={step.label} onClick={step.onSelect} disabled={step.disabled}>
-      <Glyph name={glyph} />
+      <StepIcon aria-hidden />
     </IconButton>
   );
 }
@@ -59,13 +59,13 @@ export function PeriodNavigator({
     </span>
   ) : (
     <button type="button" data-part="current" onClick={picker ? undefined : onPick}>
-      <Glyph name="calendar" />
+      <CalendarIcon aria-hidden />
       <span aria-live="polite">{label}</span>
     </button>
   );
   return (
     <div className="tr-period" data-pending={pending || undefined}>
-      <StepButton step={previous} glyph="chevronLeft" link={Link} />
+      <StepButton step={previous} icon={ChevronLeftIcon} link={Link} />
       {picker ? (
         <Popover.Root open={open} onOpenChange={setOpen}>
           <Popover.Trigger asChild>{current}</Popover.Trigger>
@@ -88,7 +88,7 @@ export function PeriodNavigator({
             {reset.label}
           </Button>
         ))}
-      <StepButton step={next} glyph="chevronRight" link={Link} />
+      <StepButton step={next} icon={ChevronRightIcon} link={Link} />
     </div>
   );
 }

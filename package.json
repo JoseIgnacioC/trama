@@ -1,6 +1,6 @@
 {
   "name": "trama",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "sideEffects": [
@@ -13,6 +13,7 @@
     "test": "vitest run"
   },
   "peerDependencies": {
+    "lucide-react": "^1.24.0",
     "radix-ui": "^1.6.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.96.0",
     "radix-ui": "^1.10.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

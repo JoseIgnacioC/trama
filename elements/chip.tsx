@@ -1,6 +1,6 @@
 import { Slot } from "radix-ui";
 import type { ReactNode } from "react";
-import { Glyph } from "./icons";
+import { CloseIcon } from "../icons";
 import type { Native } from "./types";
 
 /** Chip: picks an option, or with `removable` shows a filter that a click removes. */
@@ -28,7 +28,7 @@ export function Chip({
     <button {...look} type="button" aria-pressed={removable ? undefined : selected} {...props}>
       {removable && <span className="tr-sr">Quitar </span>}
       {children}
-      {removable && <Glyph name="x" />}
+      {removable && <CloseIcon aria-hidden />}
     </button>
   );
 }
