@@ -16,7 +16,7 @@ first, sin dependencia de Next ni de Tailwind (convive con ambos).
 | Checkbox, RadioGroup, Switch | List, Row, MeterRow, StatGroup |
 | Badge, Chip, Avatar | Sheet, ConfirmDialog (`useConfirm`), Menu |
 | Figure, Thread | PeriodNavigator, PeriodOption |
-| Spinner, Progress, Skeleton, StatusDot | PageHeader, Section, TextLink, Notice, EmptyState, ErrorState, SkeletonList |
+| Spinner, Progress, Level, Skeleton, StatusDot | PageHeader, Section, TextLink, Notice, EmptyState, ErrorState, SkeletonList |
 | Surface, Divider | AppShell, Sidebar, SidebarAction, Dock, DockAction |
 
 Los que navegan reciben el enlace del router en la prop `link` (por omisión,

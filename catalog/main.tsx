@@ -1,7 +1,7 @@
 import { StrictMode, useEffect, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Avatar, Badge, Button, Checkbox, Chip, Divider, Figure, IconButton, Input, Progress, RadioGroup, Select, Skeleton,
+  Avatar, Badge, Button, Checkbox, Chip, Divider, Figure, IconButton, Input, Level, Progress, RadioGroup, Select, Skeleton,
   Spinner, StatusDot, Surface, Switch, Textarea, Thread,
 } from "../index";
 import { Composites } from "./composites";
@@ -105,6 +105,11 @@ function Catalog() {
             <StatusDot status="offline">Sin conexión</StatusDot>
             <StatusDot status="error">Error</StatusDot>
           </Wrap>
+        </Spec>
+        <Spec name="Level">
+          <Level steps={["Bajo", "Medio", "Alto"]} value="Bajo" tone="error" />
+          <Level steps={["Bajo", "Medio", "Alto"]} value="Medio" />
+          <Level steps={["Bajo", "Medio", "Alto"]} value="Alto" tone="cool" />
         </Spec>
         <Spec name="Surface, Avatar, Divider, Progress, Skeleton, Spinner">
           <Surface>

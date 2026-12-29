@@ -358,6 +358,21 @@
     background: var(--tr-track);
     animation: tr-pulse 1.6s ease-in-out infinite;
   }
+  .tr-level {
+    --level: var(--tr-fg-2);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--level);
+    font-size: var(--tr-text-2);
+    font-weight: 600;
+    white-space: nowrap;
+    &[data-tone="cool"] { --level: var(--tr-cool-text); }
+    &[data-tone="warning"] { --level: var(--tr-warning); }
+    &[data-tone="error"] { --level: var(--tr-error); }
+    & > [aria-hidden] { display: flex; gap: 3px; }
+    & > [aria-hidden] > span { width: 12px; height: 6px; border-radius: 6px; background: var(--tr-track); &[data-on] { background: var(--level); } }
+  }
   .tr-progress {
     height: 6px;
     overflow: hidden;

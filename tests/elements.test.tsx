@@ -1,6 +1,6 @@
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { Button, Checkbox, Chip, Figure, IconButton, Input, Select, Thread } from "../index";
+import { Button, Checkbox, Chip, Figure, IconButton, Input, Level, Select, Thread } from "../index";
 import { threadGeometry } from "../elements/thread-geometry";
 
 describe("threadGeometry", () => {
@@ -66,5 +66,14 @@ describe("elements", () => {
   it("chips say whether they are pressed; figures carry their unit", () => {
     expect(html(<Chip selected>Todas</Chip>)).toContain('aria-pressed="true"');
     expect(html(<Figure unit="kcal">720</Figure>)).toContain("kcal");
+  });
+});
+
+describe("Level", () => {
+  it("fills up to its step and says it in words", () => {
+    const out = html(<Level steps={["Bajo", "Medio", "Alto"]} value="Medio" />);
+    expect(out.match(/data-on/g)).toHaveLength(2);
+    expect(out).toContain("Medio");
+    expect(out.replace(/<!-- -->/g, "")).toContain("nivel 2 de 3");
   });
 });
