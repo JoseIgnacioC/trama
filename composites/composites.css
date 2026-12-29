@@ -81,8 +81,11 @@
     padding: 3px;
     border-radius: calc(var(--tr-radius-control) + 3px);
     background: var(--tr-sunken);
-    & > button {
+    & > button, & > a {
+      display: flex;
       flex: 1;
+      align-items: center;
+      justify-content: center;
       min-width: 0;
       min-height: var(--tr-touch);
       padding: 0 8px;
@@ -92,9 +95,10 @@
       color: var(--tr-fg-2);
       font-family: inherit;
       font-size: var(--tr-text-2);
+      text-decoration: none;
       cursor: pointer;
       &:focus-visible { outline: 2px solid var(--tr-accent-text); outline-offset: 1px; }
-      &[data-state="on"] { background: var(--tr-raised); color: var(--tr-fg); font-weight: 600; box-shadow: 0 1px 3px oklch(0.2 0 0 / 0.16); }
+      &[data-state="on"], &[aria-current="page"] { background: var(--tr-raised); color: var(--tr-fg); font-weight: 600; box-shadow: 0 1px 3px oklch(0.2 0 0 / 0.16); }
     }
   }
   .tr-chips {
@@ -269,7 +273,7 @@
     border: 1px solid var(--tr-line);
     border-radius: calc(var(--tr-radius-control) + 2px);
     background: var(--tr-surface);
-    & > .tr-button[data-variant="secondary"] { min-height: 36px; padding: 0 12px; border-radius: 999px; color: var(--tr-accent-text); font-size: var(--tr-text-2); }
+    & > .tr-button[data-variant="secondary"] { flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; color: var(--tr-accent-text); font-size: var(--tr-text-2); }
     & > [data-part="current"] {
       display: flex;
       flex: 1;
@@ -306,11 +310,12 @@
     min-height: var(--tr-touch);
     color: var(--tr-fg);
     & > a { margin-left: calc(var(--tr-space) * -3); }
-    & > div:not([data-part]) { flex: 1; min-width: 0; }
+    /* The title never gives up its words: the actions go to their own line first */
+    & > div:not([data-part]) { flex: 1; min-width: min-content; }
     & h1 { margin: 0; font-size: var(--tr-text-5); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
     & h1 { display: flex; align-items: center; gap: 10px; & > svg { flex: none; width: 24px; height: 24px; color: var(--tr-fg-2); stroke-width: 1.6; } }
     & p { margin: 2px 0 0; color: var(--tr-fg-3); font-size: var(--tr-text-2); }
-    & > [data-part="actions"] { display: flex; flex-wrap: wrap; gap: 8px; }
+    & > [data-part="actions"] { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
     /* Next to the title they are compact, so the title keeps its width */
     & > [data-part="actions"] .tr-button:not([data-icon]) { gap: 6px; padding: 0 12px; font-size: var(--tr-text-2); & svg { width: 18px; height: 18px; } }
   }

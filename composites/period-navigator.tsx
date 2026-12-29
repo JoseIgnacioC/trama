@@ -38,7 +38,7 @@ export function PeriodNavigator({
   onPick,
   picker,
   pending,
-  link = "a",
+  link: Link = "a",
 }: {
   label: ReactNode;
   previous: Step;
@@ -65,7 +65,7 @@ export function PeriodNavigator({
   );
   return (
     <div className="tr-period" data-pending={pending || undefined}>
-      <StepButton step={previous} glyph="chevronLeft" link={link} />
+      <StepButton step={previous} glyph="chevronLeft" link={Link} />
       {picker ? (
         <Popover.Root open={open} onOpenChange={setOpen}>
           <Popover.Trigger asChild>{current}</Popover.Trigger>
@@ -78,12 +78,17 @@ export function PeriodNavigator({
       ) : (
         current
       )}
-      {reset && (
-        <Button type="button" variant="secondary" onClick={reset.onSelect}>
-          {reset.label}
-        </Button>
-      )}
-      <StepButton step={next} glyph="chevronRight" link={link} />
+      {reset &&
+        (reset.href ? (
+          <Link href={reset.href} className="tr-button" data-variant="secondary">
+            {reset.label}
+          </Link>
+        ) : (
+          <Button type="button" variant="secondary" onClick={reset.onSelect}>
+            {reset.label}
+          </Button>
+        ))}
+      <StepButton step={next} glyph="chevronRight" link={Link} />
     </div>
   );
 }

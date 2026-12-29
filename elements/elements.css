@@ -205,6 +205,7 @@
     background-color: var(--tr-surface);
     color: var(--tr-fg);
     font-size: max(1rem, var(--tr-text-3));
+    font-weight: 400;
     line-height: 1.4;
     &::placeholder { color: var(--tr-fg-3); opacity: 1; }
     &:disabled { opacity: 0.5; cursor: not-allowed; }
