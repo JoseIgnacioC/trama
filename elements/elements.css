@@ -228,6 +228,26 @@
       &:focus-visible { outline: 0; border-bottom: 2px solid var(--tr-accent-text); }
     }
   }
+  .tr-input[type="file"] {
+    padding: 0 calc(var(--tr-space) * 3.5) 0 0;
+    line-height: calc(var(--tr-field) - 2px);
+    overflow: hidden;
+    color: var(--tr-fg-2);
+    font-size: var(--tr-text-2);
+    cursor: pointer;
+    &::file-selector-button {
+      height: calc(var(--tr-field) - 2px);
+      margin: 0 12px 0 0;
+      padding: 0 calc(var(--tr-space) * 3.5);
+      border: 0;
+      border-right: 1px solid var(--tr-line);
+      background: transparent;
+      color: var(--tr-accent-text);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+  }
   textarea.tr-input {
     min-height: 6rem;
     padding-block: calc(var(--tr-space) * 3);
@@ -314,6 +334,20 @@
     }
     &:disabled { opacity: 0.45; cursor: not-allowed; }
   }
+  /* The same box on a native input, for forms that need one */
+  input.tr-box {
+    appearance: none;
+    margin: 0;
+    &:checked { border-color: var(--tr-accent); }
+    &::after { content: ""; }
+    &[type="checkbox"]:checked {
+      background: var(--tr-accent);
+      &::after { width: 6px; height: 11px; margin-top: -3px; border: solid var(--tr-accent-fg); border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+    }
+    &[type="radio"] { border-radius: 50%; }
+    &[type="radio"]:checked::after { width: 10px; height: 10px; border-radius: 50%; background: var(--tr-accent); }
+    &:focus-visible { outline: 2px solid var(--tr-accent-text); outline-offset: 2px; }
+  }
 
   /* StatusDot: a shape per state, never color alone */
   .tr-status {
@@ -349,6 +383,12 @@
     color: var(--tr-fg-2);
     font-size: var(--tr-text-1);
     font-weight: 600;
+    &[data-size="sm"] { width: 24px; height: 24px; }
+    /* Whatever the color, the letters are a dark (or light) shade of it: they always read */
+    &[data-colored] {
+      background: color-mix(in oklab, var(--tr-avatar) 24%, var(--tr-surface));
+      color: color-mix(in oklab, var(--tr-avatar) 35%, var(--tr-fg));
+    }
   }
   .tr-divider { height: 1px; border: 0; background: var(--tr-line); }
   .tr-skeleton {

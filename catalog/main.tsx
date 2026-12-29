@@ -114,7 +114,7 @@ function Catalog() {
         <Spec name="Surface, Avatar, Divider, Progress, Skeleton, Spinner">
           <Surface>
             <div className="stack">
-              <Wrap><Avatar initials="FP" name="FinPlan" /><Spinner /></Wrap>
+              <Wrap><Avatar initials="FP" name="FinPlan" /><Avatar initials="Ja" name="Javi" color="#d08a1d" /><Avatar initials="N" name="Nico" color="#4b8fc9" size="sm" /><Spinner /></Wrap>
               <Divider />
               <Progress value={0.4} label="Importando" />
               <Skeleton width="70%" />

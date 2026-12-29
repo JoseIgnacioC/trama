@@ -34,6 +34,7 @@ export {
   ScanBarcode as ScanBarcodeIcon,
   ScanText as ScanTextIcon,
   Search as SearchIcon,
+  ListFilter as FilterIcon,
   SlidersHorizontal as SettingsIcon,
   Share2 as ShareIcon,
   Eye as ShowIcon,

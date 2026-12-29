@@ -14,7 +14,7 @@ first, sin dependencia de Next ni de Tailwind (convive con ambos).
 | Button, IconButton | Field, SelectField, TextareaField, SearchField |
 | Input, Select, Textarea | AmountInput, Combobox, SegmentedControl, ChipGroup, Stepper |
 | Checkbox, RadioGroup, Switch | List, Row, MeterRow, StatGroup |
-| Badge, Chip, Avatar | Sheet, ConfirmDialog (`useConfirm`), Menu, Hint |
+| Badge, Chip, Avatar | Sheet, ConfirmDialog (`useConfirm`), Menu, Hint, ScrollRow |
 | Figure, Thread | PeriodNavigator, PeriodOption |
 | Spinner, Progress, Level, Skeleton, StatusDot | PageHeader, Section, TextLink, Notice, EmptyState, ErrorState, SkeletonList |
 | Surface, Divider | AppShell, Sidebar, SidebarAction, Dock, DockAction |

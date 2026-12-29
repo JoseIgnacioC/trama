@@ -116,7 +116,10 @@ export function MeterRow({
             <Figure>{format(value)}</Figure> <Figure>/ {format(target)}</Figure>
           </span>
         </div>
-        <Thread kind={kind} value={value} target={target} label={`${name}: ${format(value)} de ${format(target)}`} />
+        {/* With nothing planned and nothing done there is nothing to measure */}
+        {(value !== 0 || target !== 0) && (
+          <Thread kind={kind} value={value} target={target} label={`${name}: ${format(value)} de ${format(target)}`} />
+        )}
         <div data-part="status" data-tone={status.tone}>
           <span>
             {detail && <>{detail} · </>}

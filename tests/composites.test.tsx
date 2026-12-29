@@ -119,4 +119,12 @@ describe("composites", () => {
     expect(out).toContain('aria-label="Tenis: $130 de $100"');
     expect(out).toContain("Excedido $30");
   });
+
+  it("has nothing to measure without a plan or a value", () => {
+    const row = (value: number, target: number) => html(<MeterRow name="Tenis" title="Tenis" value={value} target={target} format={format} />);
+    expect(row(0, 0)).not.toContain("tr-thread");
+    expect(row(0, 0)).toContain("Sin plan");
+    expect(row(0, 100)).toContain("tr-thread");
+    expect(row(5, 0)).toContain("tr-thread");
+  });
 });
