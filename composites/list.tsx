@@ -67,11 +67,11 @@ export function meterStatus(kind: MeterKind, value: number, target: number, form
   if (kind === "goal") {
     if (left > 0) return { tone: "neutral", text: `Faltan ${format(left)}` } as const;
     if (target <= 0) return { tone: "neutral", text: "Sin meta" } as const;
-    return { tone: "cool", text: left === 0 ? "Meta cumplida" : `Meta superada por ${format(-left)}` } as const;
+    return { tone: "cool", text: left === 0 ? "Meta cumplida" : `Superada +${format(-left)}` } as const;
   }
-  if (value <= 0 && target <= 0) return { tone: "neutral", text: "Nada planificado" } as const;
-  if (left < 0) return { tone: "warm", text: `${format(-left)} sobre lo planificado` } as const;
-  return { tone: "neutral", text: left === 0 && target > 0 ? "Justo en lo planificado" : `Quedan ${format(left)}` } as const;
+  if (value <= 0 && target <= 0) return { tone: "neutral", text: "Sin plan" } as const;
+  if (left < 0) return { tone: "warm", text: `Excedido ${format(-left)}` } as const;
+  return { tone: "neutral", text: left === 0 && target > 0 ? "Justo" : `Quedan ${format(left)}` } as const;
 }
 
 /** MeterRow: a value against its target, with the reading in words. */

@@ -12,6 +12,7 @@ export { Field, FieldFrame, SearchField, SelectField, TextareaField } from "./co
 export { AmountInput, type Evaluation } from "./composites/amount-field";
 export { Combobox, type ComboboxOption } from "./composites/combobox";
 export { ChipGroup, SegmentedControl, Stepper } from "./composites/choice";
+export { Hint } from "./composites/hint";
 export { List, MeterRow, Row, StatGroup, type MeterKind } from "./composites/list";
 export { ConfirmDialog, Menu, Sheet, useConfirm, type MenuAction } from "./composites/overlays";
 export { PeriodNavigator, PeriodOption } from "./composites/period-navigator";

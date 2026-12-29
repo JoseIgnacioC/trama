@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   AmountInput, Badge, Button, Combobox, ConfirmDialog, Dock, DockAction, EmptyState, Field, FieldFrame, Figure, List,
-  Menu, MeterRow, Notice, PageHeader, PeriodNavigator, Row, ChipGroup, SearchField, Section, SegmentedControl, SelectField, Sheet, Sidebar, SidebarAction,
+  Hint, Menu, MeterRow, Notice, PageHeader, PeriodNavigator, Row, ChipGroup, SearchField, Section, SegmentedControl, SelectField, Sheet, Sidebar, SidebarAction,
   SkeletonList, StatGroup, Stepper, Surface, Thread,
 } from "../index";
 import { CheckIcon } from "../icons";
@@ -59,6 +59,11 @@ export function Composites() {
           <MeterRow name="Salidas" title="Salidas" value={148900} target={120000} format={clp} note="124 %" />
           <MeterRow name="Proteína" title="Proteína" value={134} target={130} kind="goal" format={grams} />
         </List>
+      </Spec>
+      <Spec name="Hint">
+        <Notice tone="warning" action={<Hint label="De dónde sale la diferencia"><dl><dt>Declarado</dt><dd>$120.000</dd><dt>Calculado</dt><dd>$100.000</dd></dl></Hint>}>
+          <b>Cuenta Corriente</b> · Sin conciliar $20.000
+        </Notice>
       </Spec>
       <Spec name="List, Row, Menu">
         <List>

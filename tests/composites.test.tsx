@@ -11,16 +11,16 @@ describe("meterStatus", () => {
 
   it("a limit warns only once it is passed", () => {
     expect(text("limit", 60, 100)).toEqual({ tone: "neutral", text: "Quedan $40" });
-    expect(text("limit", 100, 100)).toEqual({ tone: "neutral", text: "Justo en lo planificado" });
-    expect(text("limit", 130, 100)).toEqual({ tone: "warm", text: "$30 sobre lo planificado" });
-    expect(text("limit", 0, 0)).toEqual({ tone: "neutral", text: "Nada planificado" });
-    expect(text("limit", 5, 0)).toEqual({ tone: "warm", text: "$5 sobre lo planificado" });
+    expect(text("limit", 100, 100)).toEqual({ tone: "neutral", text: "Justo" });
+    expect(text("limit", 130, 100)).toEqual({ tone: "warm", text: "Excedido $30" });
+    expect(text("limit", 0, 0)).toEqual({ tone: "neutral", text: "Sin plan" });
+    expect(text("limit", 5, 0)).toEqual({ tone: "warm", text: "Excedido $5" });
   });
 
   it("a goal celebrates once it is reached, and not without a target", () => {
     expect(text("goal", 60, 100)).toEqual({ tone: "neutral", text: "Faltan $40" });
     expect(text("goal", 100, 100)).toEqual({ tone: "cool", text: "Meta cumplida" });
-    expect(text("goal", 130, 100)).toEqual({ tone: "cool", text: "Meta superada por $30" });
+    expect(text("goal", 130, 100)).toEqual({ tone: "cool", text: "Superada +$30" });
     expect(text("goal", 0, 0)).toEqual({ tone: "neutral", text: "Sin meta" });
   });
 });
@@ -117,6 +117,6 @@ describe("composites", () => {
   it("a meter says its reading in words", () => {
     const out = html(<MeterRow name="Tenis" title="Tenis" value={130} target={100} format={format} />);
     expect(out).toContain('aria-label="Tenis: $130 de $100"');
-    expect(out).toContain("$30 sobre lo planificado");
+    expect(out).toContain("Excedido $30");
   });
 });
