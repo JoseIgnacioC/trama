@@ -182,7 +182,7 @@
     & > [data-part="body"] { flex: 1; min-width: 0; }
     & [data-part="head"] { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 10px; }
     & [data-part="title"] { flex: 1 0 auto; max-width: 100%; font-weight: 600; }
-    & [data-part="value"] { white-space: nowrap; & > .tr-figure + .tr-figure { color: var(--tr-fg-3); font-size: var(--tr-text-2); font-weight: 400; } }
+    & [data-part="value"] { margin-left: auto; white-space: nowrap; & > .tr-figure + .tr-figure { color: var(--tr-fg-3); font-size: var(--tr-text-2); font-weight: 400; } }
     /* One supporting line, clearly smaller than the title: it is what separates an item from the next */
     & [data-part="status"] { display: flex; justify-content: space-between; gap: 10px; color: var(--tr-fg-3); font-size: var(--tr-text-1); & > span:first-child { min-width: 0; overflow-wrap: anywhere; } & [data-part="reading"] { white-space: nowrap; } &[data-tone="cool"] [data-part="reading"] { color: var(--tr-cool-text); font-weight: 500; } &[data-tone="warm"] [data-part="reading"] { color: var(--tr-warm-text); font-weight: 500; } }
   }
