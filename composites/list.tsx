@@ -91,6 +91,7 @@ export function MeterRow({
   title: ReactNode;
   /** The title in plain text, for the reading of the thread. */
   name: string;
+  /** Under the thread, before the status: its type, how it was worked out. */
   detail?: ReactNode;
   value: number;
   target: number;
@@ -115,10 +116,12 @@ export function MeterRow({
             <Figure>{format(value)}</Figure> <Figure>/ {format(target)}</Figure>
           </span>
         </div>
-        {detail && <div data-part="detail">{detail}</div>}
         <Thread kind={kind} value={value} target={target} label={`${name}: ${format(value)} de ${format(target)}`} />
         <div data-part="status" data-tone={status.tone}>
-          <span>{status.text}</span>
+          <span>
+            {detail && <>{detail} · </>}
+            <span data-part="reading">{status.text}</span>
+          </span>
           {note && <span>{note}</span>}
         </div>
       </div>
