@@ -12,6 +12,7 @@ type Variant = "primary" | "secondary" | "quiet" | "danger";
 export function Button({
   variant = "primary",
   block,
+  compact,
   loading,
   disabled,
   asChild,
@@ -21,12 +22,14 @@ export function Button({
   variant?: Variant;
   /** Takes the whole width. */
   block?: boolean;
+  /** Smaller: an action inside a card or a row, not the one of the screen. */
+  compact?: boolean;
   /** Shows the spinner and blocks the button. */
   loading?: boolean;
   /** Gives its look to the child: a link of the app's router. */
   asChild?: boolean;
 }) {
-  const look = { className: "tr-button", "data-variant": variant, "data-block": block || undefined };
+  const look = { className: "tr-button", "data-variant": variant, "data-block": block || undefined, "data-compact": compact || undefined };
   if (asChild) {
     return (
       <Slot.Root {...look} {...props}>
@@ -46,17 +49,20 @@ export function Button({
 export function IconButton({
   label,
   variant = "quiet",
+  compact,
   type = "button",
   children,
   ...props
 }: Omit<Native<"button">, "aria-label" | "children"> & {
   label: string;
   variant?: "quiet" | "primary";
+  /** For rows: smaller with a mouse, still 44 px to the touch. */
+  compact?: boolean;
   /** The icon. */
   children: ReactNode;
 }) {
   return (
-    <button className="tr-button" data-icon="" data-variant={variant} type={type} aria-label={label} title={label} {...props}>
+    <button className="tr-button" data-icon="" data-variant={variant} data-compact={compact || undefined} type={type} aria-label={label} title={label} {...props}>
       {children}
     </button>
   );

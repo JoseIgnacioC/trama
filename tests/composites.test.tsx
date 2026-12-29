@@ -1,6 +1,6 @@
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { AmountInput, Chip, ChipGroup, Combobox, Dock, DockAction, Field, MeterRow, PageHeader, Row, SelectField, SidebarAction } from "../index";
+import { AmountInput, Chip, ChipGroup, Combobox, Dock, DockAction, Field, MeterRow, PageHeader, PeriodNavigator, Row, SelectField, SidebarAction } from "../index";
 import { filterOptions } from "../composites/combobox";
 import { meterStatus } from "../composites/list";
 
@@ -22,6 +22,18 @@ describe("meterStatus", () => {
     expect(text("goal", 100, 100)).toEqual({ tone: "cool", text: "Meta cumplida" });
     expect(text("goal", 130, 100)).toEqual({ tone: "cool", text: "Meta superada por $30" });
     expect(text("goal", 0, 0)).toEqual({ tone: "neutral", text: "Sin meta" });
+  });
+});
+
+describe("PeriodNavigator", () => {
+  const step = (label: string, href?: string, disabled?: boolean) => ({ label, href, disabled });
+
+  it("moves with links, and a label that opens nothing is not a button", () => {
+    const out = html(<PeriodNavigator label="Diciembre" previous={step("Mes anterior", "/?m=11")} next={step("Mes siguiente", undefined, true)} />);
+    expect(out).toContain('<a href="/?m=11"');
+    expect(out).toContain('<span data-part="current">');
+    expect(out.match(/<button/g)).toHaveLength(1);
+    expect(out).toContain("disabled");
   });
 });
 

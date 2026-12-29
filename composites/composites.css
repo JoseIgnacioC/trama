@@ -287,8 +287,8 @@
       font-size: var(--tr-text-3);
       font-weight: 600;
       white-space: nowrap;
-      cursor: pointer;
-      &:hover { background: var(--tr-accent-soft); }
+      &:is(button) { cursor: pointer; }
+      &:is(button):hover { background: var(--tr-accent-soft); }
       &:focus-visible { outline: 2px solid var(--tr-accent-text); outline-offset: -2px; }
       & svg { flex: none; width: 18px; height: 18px; color: var(--tr-fg-3); }
       & > span { overflow: hidden; text-overflow: ellipsis; }

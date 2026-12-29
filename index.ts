@@ -5,7 +5,7 @@ export { Badge, Chip } from "./elements/chip";
 export { Input, Textarea } from "./elements/input";
 export { Select } from "./elements/select";
 export { Checkbox, RadioGroup, Switch } from "./elements/selection";
-export { Skeleton, Spinner, StatusDot } from "./elements/feedback";
+export { Progress, Skeleton, Spinner, StatusDot } from "./elements/feedback";
 export { Avatar, Divider, Surface } from "./elements/surface";
 
 export { Field, FieldFrame, SearchField, SelectField, TextareaField } from "./composites/field";

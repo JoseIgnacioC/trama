@@ -14,6 +14,16 @@ export function Skeleton({ width = "100%", height }: { width?: string; height?: 
   return <span className="tr-skeleton" aria-hidden style={{ width, height }} />;
 }
 
+/** Progress of a job (an import), between 0 and 1; without a value, only that it is under way. */
+export function Progress({ value, label }: { value?: number; label: string }) {
+  const pct = value === undefined ? undefined : Math.round(Math.min(1, Math.max(0, value)) * 100);
+  return (
+    <div className="tr-progress" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+      <span style={pct === undefined ? undefined : { width: `${pct}%` }} />
+    </div>
+  );
+}
+
 export function Spinner() {
   return <span className="tr-spinner" aria-hidden />;
 }

@@ -4,8 +4,30 @@ import { Popover } from "radix-ui";
 import { useState, type ReactNode } from "react";
 import { Button, IconButton } from "../elements/button";
 import { Glyph } from "../elements/icons";
+import type { LinkComponent } from "./link";
 
-type Step = { label: string; onSelect: () => void; disabled?: boolean };
+type Step = {
+  label: string;
+  onSelect?: () => void;
+  /** Moves through the address instead, with the app's `link`. */
+  href?: string;
+  disabled?: boolean;
+};
+
+function StepButton({ step, glyph, link: Link }: { step: Step; glyph: "chevronLeft" | "chevronRight"; link: LinkComponent }) {
+  if (step.href && !step.disabled) {
+    return (
+      <Link href={step.href} className="tr-button" data-icon="" data-variant="quiet" aria-label={step.label} title={step.label}>
+        <Glyph name={glyph} />
+      </Link>
+    );
+  }
+  return (
+    <IconButton label={step.label} onClick={step.onSelect} disabled={step.disabled}>
+      <Glyph name={glyph} />
+    </IconButton>
+  );
+}
 
 /** PeriodNavigator: the day, week, month or year being shown, and how to move. */
 export function PeriodNavigator({
@@ -16,20 +38,26 @@ export function PeriodNavigator({
   onPick,
   picker,
   pending,
+  link = "a",
 }: {
   label: ReactNode;
   previous: Step;
   next: Step;
   /** Back to the current period, when another one is shown. */
   reset?: Step;
-  /** The label opens a native picker… */
+  /** The label opens a native picker, … */
   onPick?: () => void;
-  /** …or a list of its own. */
+  /** … a list of its own, or nothing when neither is given. */
   picker?: (close: () => void) => ReactNode;
   pending?: boolean;
+  link?: LinkComponent;
 }) {
   const [open, setOpen] = useState(false);
-  const current = (
+  const current = !picker && !onPick ? (
+    <span data-part="current">
+      <span aria-live="polite">{label}</span>
+    </span>
+  ) : (
     <button type="button" data-part="current" onClick={picker ? undefined : onPick}>
       <Glyph name="calendar" />
       <span aria-live="polite">{label}</span>
@@ -37,9 +65,7 @@ export function PeriodNavigator({
   );
   return (
     <div className="tr-period" data-pending={pending || undefined}>
-      <IconButton label={previous.label} onClick={previous.onSelect} disabled={previous.disabled}>
-        <Glyph name="chevronLeft" />
-      </IconButton>
+      <StepButton step={previous} glyph="chevronLeft" link={link} />
       {picker ? (
         <Popover.Root open={open} onOpenChange={setOpen}>
           <Popover.Trigger asChild>{current}</Popover.Trigger>
@@ -57,9 +83,7 @@ export function PeriodNavigator({
           {reset.label}
         </Button>
       )}
-      <IconButton label={next.label} onClick={next.onSelect} disabled={next.disabled}>
-        <Glyph name="chevronRight" />
-      </IconButton>
+      <StepButton step={next} glyph="chevronRight" link={link} />
     </div>
   );
 }

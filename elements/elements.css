@@ -138,6 +138,11 @@
       &[data-variant="quiet"] { color: var(--tr-fg-2); }
       &[data-variant="primary"] { border-radius: 999px; }
     }
+    &[data-compact] {
+      & svg { width: 18px; height: 18px; }
+      &:not([data-icon]) { gap: 6px; padding: 0 12px; font-size: var(--tr-text-2); }
+      @media (pointer: fine) { min-height: 36px; &[data-icon] { width: 36px; } }
+    }
   }
 
   /* Chip */
@@ -352,6 +357,14 @@
     background: var(--tr-track);
     animation: tr-pulse 1.6s ease-in-out infinite;
   }
+  .tr-progress {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--tr-track);
+    & > span { display: block; height: 100%; border-radius: inherit; background: var(--tr-accent); }
+    &:not([aria-valuenow]) > span { width: 33%; animation: tr-pulse 1.6s ease-in-out infinite; }
+  }
   .tr-spinner {
     display: inline-block;
     flex: none;
@@ -366,6 +379,7 @@
   @media (prefers-reduced-motion: reduce) {
     :where([class^="tr-"], [class^="tr-"] *) { transition-duration: 0.01ms !important; }
     .tr-skeleton { animation: none; opacity: 0.65; }
+    .tr-progress:not([aria-valuenow]) > span { animation: none; }
     .tr-spinner { animation-duration: 2.4s; }
   }
 }
